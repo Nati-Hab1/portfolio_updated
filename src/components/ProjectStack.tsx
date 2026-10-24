@@ -24,6 +24,26 @@ const CONVERGE_FROM = 0.55
 const CONVERGE_TO = -0.3
 const TAIL = 0.15
 
+/*
+ * Touch screens get their own tuning (desktop is untouched): a shorter
+ * scroll distance per card (see ProjectStack.css), snap points so one flick
+ * lands on exactly one card, a shorter hold, and a quicker glide so the
+ * cards keep up with the finger.
+ */
+const TOUCH_QUERY = '(hover: none) and (pointer: coarse)'
+const HOLD = { pointer: 0.34, touch: 0.12 }
+const GLIDE_MS = { pointer: 90, touch: 45 }
+
+const isTouch = () => window.matchMedia(TOUCH_QUERY).matches
+
+/**
+ * Viewport height used for the scroll geometry. On touch screens it is the
+ * small viewport (100svh, measured from the pinned area) so it matches the
+ * CSS snap points even while the browser's address bar slides in and out.
+ */
+const viewportHeight = (root: HTMLElement, touch: boolean) =>
+  touch ? root.querySelector<HTMLElement>('.stack__sticky')?.offsetHeight || window.innerHeight : window.innerHeight
+
 export function ProjectStack({ projects, onOpen }: ProjectStackProps) {
   const rootRef = useRef<HTMLDivElement>(null)
   const deckRef = useRef<HTMLDivElement>(null)
@@ -42,7 +62,10 @@ export function ProjectStack({ projects, onOpen }: ProjectStackProps) {
     const shades = cards.map((el) => el.querySelector<HTMLElement>('.stack-card__shade'))
     const written = cards.map(() => ({ z: '', hidden: false }))
     const glowHidden = projects.map(() => false)
-    const size = { w: 0, h: 0, narrow: false }
+    const touch = isTouch()
+    const hold = touch ? HOLD.touch : HOLD.pointer
+    const glide = touch ? GLIDE_MS.touch : GLIDE_MS.pointer
+    const size = { w: 0, h: 0, vh: 0, narrow: false }
     // where the scroll says we should be, and where the cards currently are
     const target = { converge: 0, q: 0 }
     const current = { converge: 0, q: 0 }
@@ -56,10 +79,11 @@ export function ProjectStack({ projects, onOpen }: ProjectStackProps) {
       size.w = deck.offsetWidth
       size.h = deck.offsetHeight
       size.narrow = window.innerWidth < 760
+      size.vh = viewportHeight(root, touch)
     }
 
     const render = () => {
-      const t = dwell(current.q)
+      const t = dwell(current.q, hold)
       const converge = current.converge
 
       for (let i = 0; i < cards.length; i++) {
@@ -109,13 +133,13 @@ export function ProjectStack({ projects, onOpen }: ProjectStackProps) {
     /*
      * Cards glide toward the scroll position instead of jumping with it, so
      * mouse-wheel notches and trackpad jitter turn into continuous motion.
-     * Frame-rate independent: ~90 ms time constant on 60 Hz and 120 Hz alike.
+     * Frame-rate independent: ~90 ms time constant (45 ms on touch) at any refresh rate.
      */
     const tick = (now: number) => {
       raf = 0
       const dt = prev ? Math.min(64, now - prev) : 16.7
       prev = now
-      const k = 1 - Math.exp(-dt / 90)
+      const k = 1 - Math.exp(-dt / glide)
       current.converge += (target.converge - current.converge) * k
       current.q += (target.q - current.q) * k
       const settled = Math.abs(target.converge - current.converge) < 0.0005 && Math.abs(target.q - current.q) < 0.0005
@@ -130,7 +154,7 @@ export function ProjectStack({ projects, onOpen }: ProjectStackProps) {
 
     const read = () => {
       const rect = root.getBoundingClientRect()
-      const vh = window.innerHeight
+      const vh = touch ? size.vh : window.innerHeight
       // nothing to do while the section is far off screen
       if (rect.bottom < -vh || rect.top > vh * 2) return
       target.converge = clamp((vh * CONVERGE_FROM - rect.top) / (vh * (CONVERGE_FROM - CONVERGE_TO)))
@@ -169,7 +193,7 @@ export function ProjectStack({ projects, onOpen }: ProjectStackProps) {
     const root = rootRef.current
     if (!root) return
     const rect = root.getBoundingClientRect()
-    const vh = window.innerHeight
+    const vh = viewportHeight(root, isTouch())
     const cycleStart = -CONVERGE_TO * vh
     const cycleEnd = rect.height - vh - TAIL * vh
     const top = rect.top + window.scrollY + cycleStart + (i / Math.max(1, n - 1)) * (cycleEnd - cycleStart)
@@ -178,6 +202,9 @@ export function ProjectStack({ projects, onOpen }: ProjectStackProps) {
 
   return (
     <div ref={rootRef} className={`stack ${staticMode ? 'stack--static' : ''}`} style={vars({ '--n': n })}>
+      {/* touch screens only: one snap point per card, where it rests in front (see ProjectStack.css) */}
+      {!staticMode &&
+        projects.map((p, i) => <span key={p.slug} className="stack__snap" style={vars({ '--i': i })} aria-hidden="true" />)}
       <div className="stack__sticky">
         <div className="stack__glows" aria-hidden="true">
           {projects.map((p, i) => (

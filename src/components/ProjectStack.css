@@ -8,8 +8,43 @@
   --progress: 0;
   --converge: 0;
   --card-w: min(360px, 74vw, calc(60svh * 0.72));
+  /* scroll distance per card, in viewport heights */
+  --per-card: 0.8;
+  --stack-h: calc(100svh * (1.5 + (var(--n) - 1) * var(--per-card)));
   position: relative;
-  height: calc(100svh * (1.5 + (var(--n) - 1) * 0.8));
+  height: var(--stack-h);
+}
+
+.stack__snap {
+  display: none;
+}
+
+/*
+ * Touch screens: a flick should move exactly one card. Shorter distance per
+ * card, plus a snap point at each card's resting position. The geometry
+ * mirrors ProjectStack.tsx: cycle starts 30% of a viewport into the pin and
+ * ends 15% before it releases; + the page's 5rem scroll-padding.
+ */
+@media (hover: none) and (pointer: coarse) {
+  html {
+    scroll-snap-type: y proximity;
+  }
+
+  .stack:not(.stack--static) {
+    --per-card: 0.46;
+    --stack-h: calc(100svh * (1.3 + (var(--n) - 1) * var(--per-card)));
+  }
+
+  .stack__snap {
+    display: block;
+    position: absolute;
+    left: 0;
+    width: 1px;
+    height: 1px;
+    pointer-events: none;
+    top: calc(30svh + var(--i) / (var(--n) - 1) * (var(--stack-h) - 100svh - 15svh - 30svh) + 5rem);
+    scroll-snap-align: start;
+  }
 }
 
 .stack__sticky {
