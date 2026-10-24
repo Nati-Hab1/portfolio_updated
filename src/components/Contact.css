@@ -67,6 +67,7 @@
 }
 
 .contact__mail {
+  container-type: inline-size;
   grid-column: 1 / 7;
   display: grid;
   gap: var(--space-4);
@@ -74,15 +75,19 @@
 }
 
 .contact__email {
+  /* sized from its column's width so the address fills the column exactly on one line
+     (the address is ~15.8em wide in Cormorant); capped so tablets don't get a giant email */
+  justify-self: start;
   font-family: var(--font-display);
-  font-size: clamp(1rem, 0.55rem + 2.2vw, 2.6rem);
+  font-size: clamp(1rem, 6.25cqi, 2.6rem);
   line-height: 1.1;
   overflow-wrap: anywhere;
   background-image: linear-gradient(currentColor, currentColor);
   background-size: 100% 1px;
   background-position: 0 100%;
   background-repeat: no-repeat;
-  padding-bottom: 4px;
+  /* breathing room above the underline, scaling with the text (~10px at desktop size) */
+  padding-bottom: 0.24em;
   transition: color var(--dur);
 }
 
