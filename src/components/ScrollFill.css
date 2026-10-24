@@ -1,0 +1,25 @@
+.scroll-fill {
+  --p: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--text-2xl);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.scroll-fill__word {
+  /* each word inks in over a window of ~6 words */
+  opacity: clamp(0.16, calc((var(--p) * (var(--n) + 6) - var(--i)) / 6), 1);
+}
+
+.scroll-fill__word.is-em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-fill__word {
+    opacity: 1;
+  }
+}

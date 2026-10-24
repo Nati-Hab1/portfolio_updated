@@ -1,0 +1,111 @@
+.about__lead {
+  max-width: 22ch;
+  margin-inline: auto;
+  text-align: center;
+  font-size: var(--text-3xl);
+  line-height: 1;
+}
+
+.about__grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--space-5);
+  row-gap: var(--space-8);
+  margin-top: var(--section-y);
+}
+
+/* ———————————————— editorial word cloud ———————————————— */
+
+.about__cloud {
+  grid-column: 1 / 7;
+  align-self: start;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-3) var(--space-5);
+  padding-top: var(--space-2);
+}
+
+.about__word {
+  font-family: var(--font-display);
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+  transition: color var(--dur) var(--ease-out), opacity 1100ms var(--ease-out), transform 1100ms var(--ease-out);
+}
+
+.about__word:nth-child(3n + 2) {
+  font-style: italic;
+}
+
+.about__word--xl {
+  font-size: var(--text-2xl);
+  text-transform: uppercase;
+}
+
+.about__word--l {
+  font-size: var(--text-xl);
+  text-transform: uppercase;
+}
+
+.about__word--m {
+  font-size: var(--text-xl);
+  color: var(--ink-2);
+}
+
+.about__word--s {
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-style: normal !important;
+}
+
+.about__word:hover {
+  color: var(--accent);
+}
+
+/* ———————————————— copy ———————————————— */
+
+.about__body {
+  grid-column: 8 / -1;
+  display: grid;
+  gap: var(--space-5);
+  color: var(--ink-2);
+  max-width: 60ch;
+}
+
+.about__facts {
+  margin-top: var(--space-5);
+  border-top: 1px solid var(--line);
+}
+
+.about__fact {
+  display: grid;
+  grid-template-columns: 9rem 1fr;
+  gap: var(--space-4);
+  padding-block: var(--space-3);
+  border-bottom: 1px solid var(--line);
+}
+
+.about__fact dt {
+  padding-top: 0.2em;
+}
+
+.about__fact dd {
+  color: var(--ink);
+}
+
+@media (max-width: 900px) {
+  .about__cloud,
+  .about__body {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 480px) {
+  .about__fact {
+    grid-template-columns: 1fr;
+    gap: var(--space-1);
+  }
+}

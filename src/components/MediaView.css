@@ -1,0 +1,91 @@
+.media {
+  position: relative;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+
+.media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+/* ———————— generated illustration ———————— */
+
+.media--art {
+  background: var(--surface);
+  aspect-ratio: 4 / 3;
+}
+
+.media__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.media__badge {
+  position: absolute;
+  left: var(--space-3);
+  bottom: var(--space-3);
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  font-size: 0.625rem;
+}
+
+/* ———————— browser screenshot ———————— */
+
+.media--browser {
+  aspect-ratio: 16 / 10.4;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+}
+
+.media--browser img {
+  flex: 1;
+  min-height: 0;
+}
+
+.media__bar {
+  display: flex;
+  gap: 6px;
+  padding: 10px 12px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+
+.media__bar span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--line-strong);
+}
+
+/* ———————— phone screenshot ———————— */
+
+.media--phone {
+  aspect-ratio: 9 / 19.5;
+  border-radius: 22px;
+  border: 5px solid var(--ink);
+  background: var(--ink);
+}
+
+.media--phone img {
+  border-radius: 16px;
+}
+
+.media--bare {
+  border: 0;
+  border-radius: 0;
+}
+
+.media--bare.media--phone,
+.media--bare.media--browser {
+  aspect-ratio: auto;
+  height: 100%;
+}

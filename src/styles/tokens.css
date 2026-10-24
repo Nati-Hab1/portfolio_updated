@@ -1,0 +1,130 @@
+/*
+ * Design tokens. Components only ever reference these semantic names,
+ * so both themes stay complete and nothing is hard-coded per component.
+ */
+
+:root {
+  /* type */
+  --font-display: 'Cormorant', 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  --text-label: 0.75rem;   /* 12px mono labels, uppercase */
+  --text-sm: 0.875rem;
+  --text-base: 1.0625rem;  /* 17px body */
+  --text-lg: 1.25rem;
+  --text-xl: clamp(1.5rem, 1.1rem + 1.4vw, 2.25rem);
+  --text-2xl: clamp(2.25rem, 1.4rem + 3.2vw, 4.25rem);
+  --text-3xl: clamp(3rem, 1.6rem + 6vw, 7.5rem);
+  --text-hero: clamp(3.4rem, 0.6rem + 11.4vw, 15.5rem);
+
+  /* space — 8pt rhythm, generous at section level */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --space-10: 8rem;
+  --section-y: clamp(6rem, 4rem + 8vw, 11rem);
+  --gutter: clamp(1.25rem, 0.6rem + 2.8vw, 3.5rem);
+  --max: 1440px;
+
+  /* shape */
+  --radius-sm: 4px;
+  --radius: 8px;
+  --radius-pill: 999px;
+
+  /* motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-soft: cubic-bezier(0.33, 1, 0.68, 1);
+  --dur-fast: 180ms;
+  --dur: 420ms;
+  --dur-slow: 900ms;
+  --dur-reveal: 1100ms;
+
+  /* layers */
+  --z-raised: 10;
+  --z-header: 40;
+  --z-dialog: 100;
+}
+
+/* ———————————————— Light — warm sand paper, ink text ———————————————— */
+:root,
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #efe9df;
+  --bg-sunken: #e7dfd1;
+  --surface: #f6f2ea;
+  --surface-2: #e9e1d3;
+  --ink: #1c1a17;
+  --ink-2: #4a443b;
+  --muted: #625a4e;
+  --line: rgb(28 26 23 / 0.14);
+  --line-strong: rgb(28 26 23 / 0.32);
+  --accent: #2f5f6e;
+  --accent-ink: #f4f1ea;
+  --accent-soft: rgb(47 95 110 / 0.1);
+  --raster: #2a2621;
+  --raster-accent: #2f6a7b;
+  --scrim: rgb(28 26 23 / 0.42);
+  --shadow-soft: 0 1px 0 rgb(255 255 255 / 0.6) inset, 0 18px 40px -24px rgb(60 44 24 / 0.35);
+  --shadow-float: 0 30px 70px -30px rgb(48 34 18 / 0.45), 0 2px 8px -2px rgb(48 34 18 / 0.12);
+  --selection: rgb(47 95 110 / 0.2);
+
+  /* project cards — dark objects on sand, like prints on a table */
+  --card-bg: #1d1b18;
+  --card-ink: #ece4d6;
+  --card-muted: #a59b8b;
+  --card-line: rgb(236 228 214 / 0.12);
+  --card-shadow: 0 30px 46px -26px rgb(48 34 18 / 0.55), 0 10px 18px -10px rgb(48 34 18 / 0.3);
+  --glow-strength: 0.5;
+
+  /* inverted band (contact / marquee) */
+  --band-bg: #1c1a17;
+  --band-ink: #ece4d6;
+  --band-muted: #a59b8b;
+  --band-line: rgb(236 228 214 / 0.16);
+  --band-accent: #86b7c2;
+}
+
+/* ———————————————— Dark — charcoal, warm sand text ———————————————— */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #12110f;
+  --bg-sunken: #0d0c0b;
+  --surface: #1b1916;
+  --surface-2: #24211d;
+  --ink: #ece4d6;
+  --ink-2: #c2b8a7;
+  --muted: #968c7c;
+  --line: rgb(236 228 214 / 0.12);
+  --line-strong: rgb(236 228 214 / 0.28);
+  --accent: #86b7c2;
+  --accent-ink: #0e1416;
+  --accent-soft: rgb(134 183 194 / 0.12);
+  --raster: #d9cfbf;
+  --raster-accent: #86b7c2;
+  --scrim: rgb(5 5 4 / 0.66);
+  --shadow-soft: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 18px 40px -24px rgb(0 0 0 / 0.7);
+  --shadow-float: 0 30px 80px -30px rgb(0 0 0 / 0.85), 0 2px 8px -2px rgb(0 0 0 / 0.4);
+  --selection: rgb(134 183 194 / 0.28);
+
+  --card-bg: #2a2723;
+  --card-ink: #ece4d6;
+  --card-muted: #a59b8b;
+  --card-line: rgb(236 228 214 / 0.16);
+  --card-shadow: 0 30px 46px -26px rgb(0 0 0 / 0.85), 0 10px 18px -10px rgb(0 0 0 / 0.55);
+  --glow-strength: 0.32;
+
+  /* in dark mode the band lifts toward sand instead of going darker */
+  --band-bg: #e6ddcd;
+  --band-ink: #1c1a17;
+  --band-muted: #5c5448;
+  --band-line: rgb(28 26 23 / 0.16);
+  --band-accent: #2f5f6e;
+}

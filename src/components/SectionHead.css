@@ -1,0 +1,40 @@
+.section-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin-bottom: var(--space-8);
+}
+
+.section-head__title {
+  display: inline-flex;
+  gap: var(--space-3);
+  white-space: nowrap;
+}
+
+.section-head__index {
+  color: var(--accent);
+}
+
+/* the rule draws itself in from the left */
+.section-head__line {
+  flex: 1;
+  height: 1px;
+  background: var(--line-strong);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1400ms var(--ease-out) 150ms;
+}
+
+.section-head.is-in .section-head__line {
+  transform: none;
+}
+
+.section-head__aside {
+  white-space: nowrap;
+}
+
+@media (max-width: 560px) {
+  .section-head__aside {
+    display: none;
+  }
+}

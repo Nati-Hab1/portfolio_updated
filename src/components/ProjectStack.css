@@ -1,0 +1,426 @@
+/*
+ * Work — scroll-driven card stack.
+ * .stack is tall; .stack__sticky pins for the length of it while JS writes
+ * each card's transform from scroll progress (see src/lib/stack.ts).
+ */
+
+.stack {
+  --progress: 0;
+  --converge: 0;
+  --card-w: min(360px, 74vw, calc(60svh * 0.72));
+  position: relative;
+  height: calc(100svh * (1.5 + (var(--n) - 1) * 0.8));
+}
+
+.stack__sticky {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* ———————————————— ambient glow tinted by the front project ———————————————— */
+
+.stack__glows {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.stack__glow {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  /* sized to fit inside the pinned viewport so it fades out before any edge */
+  width: min(1000px, 120vw, 100svh);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  /* a soft multi-stop gradient instead of a blur filter — no repaint cost while it fades */
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--tint) calc(var(--glow-strength) * 100%), transparent) 0%,
+    color-mix(in srgb, var(--tint) calc(var(--glow-strength) * 55%), transparent) 45%,
+    color-mix(in srgb, var(--tint) calc(var(--glow-strength) * 18%), transparent) 75%,
+    transparent 100%
+  );
+  opacity: 0;
+  will-change: opacity;
+}
+
+/* ———————————————— deck ———————————————— */
+
+.stack__deck {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--card-w);
+  aspect-ratio: 0.72;
+  translate: -50% -52%;
+}
+
+.stack-card {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 60%;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  contain: layout;
+}
+
+.stack-card__inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: clamp(14px, 1.4vw, 20px);
+  border-radius: clamp(16px, 1.8vw, 22px);
+  background: var(--card-bg);
+  color: var(--card-ink);
+  border: 1px solid var(--card-line);
+  box-shadow: var(--card-shadow);
+  overflow: hidden;
+  transition: transform 600ms var(--ease-out);
+
+  /* illustrations inside the card always draw light-on-dark */
+  --raster: #d9cfbf;
+  --raster-accent: #86b7c2;
+  --surface: #2a2824;
+  --surface-2: #2a2824;
+  --line: rgb(236 228 214 / 0.12);
+  --ink: #ece4d6;
+  --bg: #1d1b18;
+}
+
+/* cards further back sink into shadow (opacity written per frame — cheap, composited) */
+.stack-card__shade {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+  background: #0b0a09;
+  opacity: 0;
+  pointer-events: none;
+  will-change: opacity;
+}
+
+
+.stack-card.is-front:hover .stack-card__inner {
+  transform: translateY(-6px);
+}
+
+.stack-card__top {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--space-3);
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  letter-spacing: 0.08em;
+  color: var(--card-muted);
+}
+
+.stack-card__year {
+  text-align: center;
+}
+
+.stack-card__arrow {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgb(236 228 214 / 0.12);
+  color: var(--card-ink);
+  transition: transform 500ms var(--ease-out), background-color 300ms, color 300ms;
+}
+
+.stack-card.is-front:hover .stack-card__arrow,
+.stack-card:has(.stack-card__hit:focus-visible) .stack-card__arrow {
+  transform: rotate(45deg);
+  background: #86b7c2;
+  color: #0e1416;
+}
+
+.stack-card__title {
+  margin: clamp(10px, 1.6svh, 18px) 0 clamp(10px, 1.6svh, 16px);
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 1.1rem + 1.6vw, 2.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.stack-card__media {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  border-radius: clamp(10px, 1.2vw, 14px);
+  overflow: hidden;
+  background: #2a2824;
+}
+
+.stack-card__media > .media,
+.stack-card__media > .phone-strip {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  aspect-ratio: auto;
+}
+
+.stack-card__media .phone-strip {
+  background: #2a2824;
+  padding: 10% 7% 0;
+}
+
+.stack-card__chip {
+  align-self: center;
+  margin-top: -14px;
+  position: relative;
+  z-index: 1;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background: #ece4d6;
+  color: #1c1a17;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  box-shadow: 0 6px 16px -6px rgb(0 0 0 / 0.5);
+}
+
+.stack-card__summary {
+  margin-top: clamp(10px, 1.4svh, 14px);
+  font-size: var(--text-sm);
+  line-height: 1.45;
+  color: var(--card-muted);
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* the whole front card is the button */
+.stack-card__hit {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  cursor: pointer;
+}
+
+.stack-card__hit:focus-visible {
+  outline: 2px solid #86b7c2;
+  outline-offset: -4px;
+}
+
+/* ———————————————— rail: counter + jump list ———————————————— */
+
+.stack__rail {
+  position: absolute;
+  left: var(--gutter);
+  top: 50%;
+  translate: 0 -50%;
+  display: grid;
+  gap: var(--space-6);
+  opacity: clamp(0, calc((var(--converge) - 0.7) * 3.4), 1);
+}
+
+.stack__count {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  font-family: var(--font-display);
+  line-height: 0.85;
+}
+
+.stack__count-now {
+  font-size: clamp(3.5rem, 2rem + 4vw, 6.5rem);
+  font-weight: 300;
+  letter-spacing: -0.04em;
+  animation: count-roll 600ms var(--ease-out);
+}
+
+.stack__count-total {
+  font-size: var(--text-xl);
+  font-style: italic;
+  color: var(--muted);
+}
+
+@keyframes count-roll {
+  from {
+    opacity: 0;
+    transform: translateY(40%);
+  }
+}
+
+.stack__names {
+  display: grid;
+  gap: 2px;
+}
+
+.stack__names button {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  min-height: 32px;
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  color: var(--muted);
+  transition: color var(--dur) var(--ease-out), transform var(--dur) var(--ease-out);
+}
+
+.stack__name-index {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.08em;
+}
+
+.stack__names button:hover {
+  color: var(--ink);
+}
+
+.stack__names button.is-active {
+  color: var(--ink);
+  transform: translateX(var(--space-3));
+}
+
+.stack__names button.is-active .stack__name-index {
+  color: var(--accent);
+}
+
+/* ———————————————— progress ———————————————— */
+
+.stack__meta {
+  position: absolute;
+  right: var(--gutter);
+  top: 50%;
+  translate: 0 -50%;
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  opacity: clamp(0, calc((var(--converge) - 0.7) * 3.4), 1);
+}
+
+.stack__track {
+  position: relative;
+  width: 1px;
+  height: 180px;
+  background: var(--line-strong);
+  overflow: hidden;
+}
+
+.stack__bar {
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  transform: scaleY(var(--progress));
+  transform-origin: top;
+}
+
+/* ———————————————— responsive ———————————————— */
+
+@media (max-width: 1000px) {
+  .stack__names {
+    display: none;
+  }
+
+  .stack__rail {
+    top: calc(4.5rem + var(--space-4));
+    translate: none;
+  }
+
+  .stack__count-now {
+    font-size: 3rem;
+  }
+
+  .stack__meta {
+    top: auto;
+    bottom: var(--space-5);
+    right: 50%;
+    translate: 50% 0;
+    grid-auto-flow: column;
+    align-items: center;
+  }
+
+  .stack__track {
+    width: 120px;
+    height: 1px;
+  }
+
+  .stack__bar {
+    transform: scaleX(var(--progress));
+    transform-origin: left;
+  }
+}
+
+@media (max-width: 760px) {
+  .stack {
+    --card-w: min(300px, 72vw, calc(56svh * 0.72));
+  }
+
+  .stack__deck {
+    translate: -50% -46%;
+  }
+
+  .stack-card__summary {
+    font-size: 0.8125rem;
+  }
+}
+
+/* ———————————————— reduced motion: a plain grid of cards ———————————————— */
+
+.stack--static {
+  height: auto;
+}
+
+.stack--static .stack__sticky {
+  position: static;
+  height: auto;
+  overflow: visible;
+  padding-block: var(--space-6);
+}
+
+.stack--static .stack__glows,
+.stack--static .stack__meta {
+  display: none;
+}
+
+.stack--static .stack__rail {
+  position: static;
+  translate: none;
+  opacity: 1;
+  padding-inline: var(--gutter);
+  margin-bottom: var(--space-6);
+}
+
+.stack--static .stack__count {
+  display: none;
+}
+
+.stack--static .stack__deck {
+  position: static;
+  translate: none;
+  width: auto;
+  aspect-ratio: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: var(--space-5);
+  max-width: var(--max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.stack--static .stack-card {
+  position: relative;
+  inset: auto;
+  aspect-ratio: 0.72;
+  will-change: auto;
+}
+
+.stack--static .stack__names {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+}

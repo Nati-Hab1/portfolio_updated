@@ -1,0 +1,115 @@
+.skills {
+  background: var(--bg-sunken);
+  border-block: 1px solid var(--line);
+}
+
+.skills__layout {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--space-5);
+}
+
+.skills__lede {
+  grid-column: 1 / 5;
+  align-self: start;
+  position: sticky;
+  top: 7rem;
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  line-height: 1.2;
+  max-width: 20ch;
+}
+
+.skills__lede em {
+  color: var(--accent);
+}
+
+.skills__list {
+  grid-column: 6 / -1;
+  border-top: 1px solid var(--line-strong);
+}
+
+.skills__row {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr) minmax(0, 1.5fr);
+  grid-template-areas:
+    'i title items'
+    'i note items';
+  column-gap: var(--space-5);
+  row-gap: var(--space-1);
+  padding-block: var(--space-5);
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.skills__index {
+  grid-area: i;
+  padding-top: 0.6em;
+}
+
+.skills__title {
+  grid-area: title;
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  line-height: 1.1;
+  transition: transform 600ms var(--ease-out), color var(--dur);
+}
+
+.skills__note {
+  grid-area: note;
+  font-family: var(--font-display);
+  font-style: italic;
+  color: var(--muted);
+}
+
+.skills__items {
+  grid-area: items;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: start;
+  gap: var(--space-2) var(--space-4);
+  padding-top: 0.5em;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+}
+
+.skills__items li {
+  position: relative;
+}
+
+.skills__items li:not(:last-child)::after {
+  content: '/';
+  position: absolute;
+  right: calc(var(--space-4) * -0.65);
+  color: var(--line-strong);
+}
+
+.skills__row:hover .skills__title {
+  transform: translateX(var(--space-3));
+  color: var(--accent);
+}
+
+@media (max-width: 900px) {
+  .skills__lede,
+  .skills__list {
+    grid-column: 1 / -1;
+    position: static;
+  }
+
+  .skills__lede {
+    margin-bottom: var(--space-6);
+  }
+}
+
+@media (max-width: 560px) {
+  .skills__row {
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+    grid-template-areas:
+      'i title'
+      'i note'
+      'i items';
+  }
+
+  .skills__items {
+    padding-top: var(--space-3);
+  }
+}

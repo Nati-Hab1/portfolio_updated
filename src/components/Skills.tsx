@@ -1,0 +1,35 @@
+import { skills } from '../content/background'
+import { delay } from '../lib/style'
+import { SectionHead } from './SectionHead'
+import './Skills.css'
+
+export function Skills() {
+  return (
+    <section id="skills" className="section skills" aria-labelledby="skills-title">
+      <div className="container">
+        <SectionHead index="03" label="Skills" aside="Verified in my repositories" id="skills-title" />
+
+        <div className="skills__layout">
+          <p className="skills__lede" data-reveal>
+            A toolkit shaped by coursework and shipped projects — <em>systems first</em>, then the web, mobile, and data.
+          </p>
+
+          <ol className="skills__list">
+            {skills.map((group, i) => (
+              <li key={group.title} className="skills__row" data-reveal style={delay(i * 70)}>
+                <span className="skills__index label">{String(i + 1).padStart(2, '0')}</span>
+                <h3 className="skills__title">{group.title}</h3>
+                <p className="skills__note">{group.note}</p>
+                <ul className="skills__items">
+                  {group.items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </section>
+  )
+}
