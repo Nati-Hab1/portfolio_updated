@@ -41,6 +41,17 @@ export function onScrollFrame(fn: Tick): () => void {
 }
 
 /**
+ * How much of an element has scrolled into view from the bottom:
+ * 0 when its top meets the viewport bottom, 1 once its bottom is on screen.
+ * Useful for things at the very end of the page that never scroll past.
+ */
+export function enterProgress(el: Element): number {
+  const r = el.getBoundingClientRect()
+  const vh = window.innerHeight
+  return clamp((vh - r.top) / Math.min(r.height, vh))
+}
+
+/**
  * Progress of an element through the viewport:
  * 0 when its top meets the viewport bottom, 1 when its bottom meets the viewport top.
  */

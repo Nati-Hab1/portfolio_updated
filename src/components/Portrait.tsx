@@ -5,10 +5,10 @@ import './Portrait.css'
 
 /*
  * ────────────────────────────────────────────────────────────────
- *  PHOTO PLACEHOLDER
- *  To use a real photo, set `portrait` in src/content/profile.ts
- *  (e.g. `${import.meta.env.BASE_URL}portrait.webp`, file in /public).
- *  The same frame then renders your photo through the line raster.
+ *  PORTRAIT
+ *  The photo comes from `portrait` in src/content/profile.ts
+ *  (file in /public). Set it to null to fall back to the designed
+ *  line-raster placeholder with initials.
  * ────────────────────────────────────────────────────────────────
  */
 
@@ -25,19 +25,24 @@ export function Portrait({ className = '', eager = false }: PortraitProps) {
   return (
     <figure className={`portrait ${className}`}>
       <div className="portrait__frame">
-        <RasterCanvas
-          className="portrait__canvas"
-          source={photo ?? placeholderArt}
-          label={photo ? `Portrait of ${profile.fullName}` : `Portrait placeholder showing the initials ${profile.initials}`}
-          options={rasterOptions}
-          eager={eager}
-        />
+        {photo ? (
+          // above the fold: load eagerly and at high priority so the loader can wait for it
+          <img className="portrait__photo" src={photo} alt={`Portrait of ${profile.fullName}`} width={720} height={902} decoding="async" fetchPriority="high" />
+        ) : (
+          <RasterCanvas
+            className="portrait__canvas"
+            source={placeholderArt}
+            label={`Portrait placeholder showing the initials ${profile.initials}`}
+            options={rasterOptions}
+            eager={eager}
+          />
+        )}
         <span className="portrait__corner portrait__corner--tl" aria-hidden="true" />
         <span className="portrait__corner portrait__corner--br" aria-hidden="true" />
       </div>
       <figcaption className="portrait__caption label">
         {photo ? (
-          <span>{profile.fullName}</span>
+          <span>Fig. 01 — {profile.fullName}</span>
         ) : (
           <>
             <span>Fig. 01 — Portrait</span>

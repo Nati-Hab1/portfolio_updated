@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { profile } from '../content/profile'
 import { useScrollVar } from '../hooks/useScrollVar'
 import { clamp } from '../lib/motion'
+import { appReady } from '../lib/loader'
 import { delay } from '../lib/style'
 import { Clock } from './Clock'
 import { Icon } from './Icon'
@@ -17,18 +18,13 @@ export function Hero() {
   const [ready, setReady] = useState(false)
   useScrollVar(ref, '--exit', exitProgress, 0)
 
-  // start the entrance once the display face is ready, so letters don't reflow mid-animation
+  // the entrance plays as the loading screen lifts (fonts are ready by then)
   useEffect(() => {
-    let done = false
-    const go = () => {
-      if (!done) {
-        done = true
-        setReady(true)
-      }
+    let alive = true
+    appReady.then(() => alive && setReady(true))
+    return () => {
+      alive = false
     }
-    document.fonts?.ready.then(go)
-    const t = window.setTimeout(go, 1200)
-    return () => window.clearTimeout(t)
   }, [])
 
   return (

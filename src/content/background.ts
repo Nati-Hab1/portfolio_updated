@@ -16,7 +16,7 @@ export const path: PathEntry[] = [
     title: 'BSc Software Engineering',
     place: 'Addis Ababa University · AI stream',
     body:
-      'Now in my fourth year. I qualified for Software Engineering with a 3.96 GPA after my first year, and I’ve since specialised in the AI stream.',
+      'Now in my fourth year. I qualified for Software Engineering with a 3.9 GPA after my first year, and I’ve since specialised in the AI stream.',
     points: [
       'Data Structures & Algorithms, OOP, Databases, Networking, Discrete Maths',
       'Computer Graphics capstone and mobile development projects',
@@ -33,7 +33,7 @@ export const path: PathEntry[] = [
 ]
 
 export const figures = [
-  { value: '3.96', label: 'GPA that earned my place in Software Engineering' },
+  { value: '3.9', label: 'GPA that earned my place in Software Engineering' },
   { value: '4th', label: 'Year of the BSc, in the AI stream' },
   { value: '20+', label: 'Public repositories on GitHub' },
 ]

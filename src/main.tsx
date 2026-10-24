@@ -4,9 +4,13 @@ import { createRoot } from 'react-dom/client'
 import './styles/tokens.css'
 import './styles/base.css'
 import App from './App'
+import { runLoader } from './lib/loader'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <App />
   </StrictMode>,
 )
+
+// once React has painted the first frame, start tracking what's left to load
+requestAnimationFrame(() => runLoader())

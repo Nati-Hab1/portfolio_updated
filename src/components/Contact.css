@@ -196,14 +196,16 @@
   text-align: center;
 }
 
-.footer__name .split__char {
-  transform: translateY(105%);
-  transition: transform 1400ms var(--ease-out);
-  transition-delay: calc(var(--d, 0) * 1ms);
+/* letters rise one after another as the bottom of the page comes into view */
+.footer {
+  --rise: 1;
 }
 
-.footer__name.is-in .split__char {
+.footer__name .split__char {
+  --char: clamp(0, calc(var(--rise) * 1.6 - var(--ci, 0) * 0.08), 1);
   transform: none;
+  translate: 0 calc((1 - var(--char)) * 100%);
+  transition: none;
 }
 
 .footer__row {

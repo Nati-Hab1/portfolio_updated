@@ -72,6 +72,12 @@
   transform: translateX(calc(var(--exit) * 5vw));
 }
 
+/* in dark mode the light letters would vanish where they cross the photo's white background;
+   difference blending keeps them light on the page and turns them dark over the photo */
+:root[data-theme='dark'] .hero__line--last {
+  mix-blend-mode: difference;
+}
+
 .split__char {
   display: inline-block;
   transform: translateY(105%) rotate(6deg);

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { easeOutExpo, prefersReducedMotion } from '../lib/motion'
 
 interface CountUpProps {
-  /** e.g. "3.96" or "20+" — the leading number counts up, the suffix stays; ordinals like "4th" render as-is */
+  /** e.g. "3.9" or "20+" — the leading number counts up, the suffix stays; ordinals like "4th" render as-is */
   value: string
   className?: string
   duration?: number

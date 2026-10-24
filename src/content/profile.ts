@@ -23,8 +23,9 @@ export const profile = {
    * (put the file in /public). While it is null, the site renders the
    * designed line-raster placeholder in src/components/Portrait.tsx.
    */
+  // portrait: `${import.meta.env.BASE_URL}portrait-720.webp` as string | null,
   portrait: null as string | null,
-
+  
   /** Set to a PDF in /public (e.g. `${import.meta.env.BASE_URL}resume.pdf`) to show a résumé link. */
   resume: null as string | null,
 

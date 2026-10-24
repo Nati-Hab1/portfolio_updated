@@ -18,7 +18,7 @@ export function SplitText({ text, delay = 0, stagger = 32, className = '' }: Spl
     <span className={`split ${className}`}>
       <span className="sr-only">{text}</span>
       {Array.from(text).map((ch, i) => (
-        <span key={i} className="split__char" aria-hidden="true" style={{ '--d': delay + i * stagger } as CSSProperties}>
+        <span key={i} className="split__char" aria-hidden="true" style={{ '--d': delay + i * stagger, '--ci': i } as CSSProperties}>
           {ch === ' ' ? ' ' : ch}
         </span>
       ))}

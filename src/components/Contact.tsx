@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
 import { profile } from '../content/profile'
 import { useScrollVar } from '../hooks/useScrollVar'
-import { clamp } from '../lib/motion'
+import { clamp, enterProgress } from '../lib/motion'
 import { delay } from '../lib/style'
 import { Icon, type IconName } from './Icon'
 import { SplitText } from './SplitText'
@@ -10,7 +10,7 @@ import './Contact.css'
 const YEAR = new Date().getFullYear()
 
 /* the band finishes widening once it is ~35% of the way into view */
-const enterProgress = (p: number) => clamp(p / 0.35)
+const bandProgress = (p: number) => clamp(p / 0.35)
 
 const channels: { label: string; value: string; href: string; icon: IconName; external?: boolean }[] = [
   { label: 'GitHub', value: '@Nati-Hab1', href: profile.links.github, icon: 'github', external: true },
@@ -21,7 +21,9 @@ const channels: { label: string; value: string; href: string; icon: IconName; ex
 export function Contact() {
   const [copied, setCopied] = useState(false)
   const ref = useRef<HTMLElement>(null)
-  useScrollVar(ref, '--enter', enterProgress)
+  const footerRef = useRef<HTMLElement>(null)
+  useScrollVar(ref, '--enter', bandProgress)
+  useScrollVar(footerRef, '--rise', undefined, 1, enterProgress)
 
   const copy = async () => {
     try {
@@ -110,9 +112,9 @@ export function Contact() {
         </div>
       </div>
 
-      <footer className="footer">
+      <footer className="footer" ref={footerRef}>
         <div className="container">
-          <p className="footer__name display" data-reveal-group>
+          <p className="footer__name display">
             <SplitText text={profile.firstName} stagger={55} />
           </p>
           <div className="footer__row">

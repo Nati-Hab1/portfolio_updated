@@ -27,6 +27,9 @@
 }
 
 .about__word {
+  /* scroll drift lives on `translate`, so it never fights the reveal's `transform` */
+  translate: 0 calc((var(--p, 0.5) - 0.5) * var(--drift, 0) * 1px);
+  will-change: translate;
   font-family: var(--font-display);
   line-height: 0.95;
   letter-spacing: -0.01em;

@@ -20,12 +20,26 @@
   height: 100%;
 }
 
+.portrait__photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+  transition: transform 1200ms var(--ease-out);
+}
+
+.portrait__frame:hover .portrait__photo {
+  transform: scale(1.03);
+}
+
 /* registration marks, like a proof sheet */
 .portrait__corner {
   position: absolute;
   width: 14px;
   height: 14px;
-  border-color: var(--line-strong);
+  border-color: rgb(28 26 23 / 0.35);
   border-style: solid;
   pointer-events: none;
 }

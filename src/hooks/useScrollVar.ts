@@ -4,9 +4,9 @@ import { onScrollFrame, prefersReducedMotion, viewProgress } from '../lib/motion
 const identity = (p: number) => p
 
 /**
- * Writes the element's viewport progress (0 → 1) to a CSS custom property,
+ * Writes the element's scroll progress (0 → 1) to a CSS custom property,
  * so scroll-linked effects live in CSS and never re-render React.
- * `map` must be a stable (module-level) function.
+ * `map` and `measure` must be stable (module-level) functions.
  * With reduced motion the property is pinned to `restValue` instead of tracking scroll.
  */
 export function useScrollVar(
@@ -14,6 +14,7 @@ export function useScrollVar(
   name = '--p',
   map: (p: number) => number = identity,
   restValue = 1,
+  measure: (el: Element) => number = viewProgress,
 ) {
   useEffect(() => {
     const el = ref.current
@@ -22,8 +23,13 @@ export function useScrollVar(
       el.style.setProperty(name, String(restValue))
       return
     }
+    let last = ''
     return onScrollFrame(() => {
-      el.style.setProperty(name, map(viewProgress(el)).toFixed(4))
+      const value = map(measure(el)).toFixed(3)
+      // unchanged values skip the style write — and the style recalculation it would cause
+      if (value === last) return
+      last = value
+      el.style.setProperty(name, value)
     })
-  }, [ref, name, map, restValue])
+  }, [ref, name, map, restValue, measure])
 }

@@ -25,6 +25,7 @@
 }
 
 .skills__list {
+  --p: 1;
   grid-column: 6 / -1;
   border-top: 1px solid var(--line-strong);
 }
@@ -38,7 +39,22 @@
   column-gap: var(--space-5);
   row-gap: var(--space-1);
   padding-block: var(--space-5);
-  border-bottom: 1px solid var(--line-strong);
+  position: relative;
+  /* this row's share of the list's scroll progress, staggered by index */
+  --row: clamp(0, calc(var(--p) * 1.9 - var(--i, 0) * 0.16), 1);
+}
+
+/* the rule under each row draws itself across as the row assembles */
+.skills__row::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--line-strong);
+  transform: scaleX(var(--row));
+  transform-origin: left;
 }
 
 .skills__index {
@@ -48,6 +64,7 @@
 
 .skills__title {
   grid-area: title;
+  translate: calc((1 - var(--row)) * 56px) 0;
   font-family: var(--font-display);
   font-size: var(--text-xl);
   line-height: 1.1;
@@ -63,6 +80,7 @@
 
 .skills__items {
   grid-area: items;
+  translate: calc((1 - var(--row)) * 28px) 0;
   display: flex;
   flex-wrap: wrap;
   align-content: start;
