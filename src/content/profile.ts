@@ -27,11 +27,11 @@ export const profile = {
   portrait: null as string | null,
   
   /** Set to a PDF in /public (e.g. `${import.meta.env.BASE_URL}resume.pdf`) to show a résumé link. */
-  resume: null as string | null,
+  resume: `${import.meta.env.BASE_URL}resume.pdf` as string | null,
 
   links: {
     github: 'https://github.com/Nati-Hab1',
-    linkedin: 'https://www.linkedin.com/in/natnael-habteselassie-8a77a7401/',
+    linkedin: 'https://www.linkedin.com/in/natnael-habteselassie-a95aa4406',
     whatsapp: 'https://wa.me/251942098807',
   },
 }

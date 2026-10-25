@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Natnael Habteselassie — Résumé</title>
+<!--
+  Source for public/resume.pdf. Regenerate with:  npm run resume
+  Content mirrors the résumé doc; keep it to one A4 page.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@500;600&family=Geist:wght@400;500;600&display=block" rel="stylesheet" />
+<style>
+  @page { size: A4; margin: 11mm 14mm; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { --ink: #1c1a17; --ink-2: #57524a; --accent: #2f5f6e; --line: #d9d3c7; }
+  body { font: 9.4pt/1.38 'Geist', system-ui, sans-serif; color: var(--ink); }
+  a { color: inherit; text-decoration: none; }
+
+  header { display: flex; justify-content: space-between; align-items: flex-end; gap: 12mm; padding-bottom: 3.5mm; border-bottom: 1px solid var(--ink); }
+  h1 { font: 600 26pt/1 'Cormorant', Georgia, serif; letter-spacing: -0.01em; }
+  .role { margin-top: 1.6mm; color: var(--accent); font-weight: 500; }
+  .contact { text-align: right; color: var(--ink-2); font-size: 8.6pt; line-height: 1.55; }
+
+  section { margin-top: 3.6mm; }
+  h2 { font: 600 7.6pt/1 'Geist', sans-serif; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); padding-bottom: 1.4mm; margin-bottom: 2.2mm; border-bottom: 1px solid var(--line); }
+  .summary { color: var(--ink-2); }
+
+  .entry + .entry { margin-top: 2.8mm; }
+  .entry__head { display: flex; justify-content: space-between; gap: 6mm; }
+  .entry__title { font-weight: 600; }
+  .entry__title span { font-weight: 400; color: var(--ink-2); }
+  .entry__meta { color: var(--ink-2); white-space: nowrap; font-size: 8.6pt; }
+  ul { margin-top: 0.8mm; padding-left: 3.6mm; }
+  li { margin-top: 0.4mm; }
+  li::marker { color: var(--accent); }
+  .stack { margin-top: 0.6mm; color: var(--ink-2); font-size: 8.4pt; }
+
+  .skills { display: grid; grid-template-columns: 22mm 1fr 22mm 1fr; row-gap: 1mm; column-gap: 4mm; }
+  .skills dt { font-weight: 600; }
+  .skills dd { color: var(--ink-2); }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Natnael Habteselassie</h1>
+    <p class="role">Software Engineering Student · Web, Mobile &amp; AI</p>
+  </div>
+  <div class="contact">
+    Addis Ababa, Ethiopia<br />
+    <a href="mailto:natnaelhabteselassiedemissie@gmail.com">natnaelhabteselassiedemissie@gmail.com</a><br />
+    <a href="https://natihab.vercel.app">natihab.vercel.app</a> · <a href="https://github.com/Nati-Hab1">github.com/Nati-Hab1</a><br />
+    <a href="https://www.linkedin.com/in/natnael-habteselassie-a95aa4406">linkedin.com/in/natnael-habteselassie-a95aa4406</a>
+  </div>
+</header>
+
+<section>
+  <h2>Summary</h2>
+  <p class="summary">Fourth-year Software Engineering student in the AI stream at Addis Ababa University. I build web and mobile products end to end, from Flutter and JavaScript front ends to Node.js and SQL back ends, and have led three student teams. I’m moving my work toward applied AI and NLP, and I’m open to internships, full-time roles and collaborations.</p>
+</section>
+
+<section>
+  <h2>Education</h2>
+  <div class="entry">
+    <div class="entry__head">
+      <p class="entry__title">BSc Software Engineering, AI stream <span>— Addis Ababa University</span></p>
+      <p class="entry__meta">2023 – 2028 (expected)</p>
+    </div>
+    <ul>
+      <li>Cumulative GPA: 3.9 / 4.0</li>
+      <li>Coursework: Data Structures &amp; Algorithms, OOP, Databases, Networking, Discrete Mathematics, Computer Graphics, Mobile Development</li>
+    </ul>
+  </div>
+  <div class="entry">
+    <div class="entry__head">
+      <p class="entry__title">Primary &amp; High School <span>— Abune Gorgorios School</span></p>
+      <p class="entry__meta">Before 2023</p>
+    </div>
+    <ul><li>Graduated with a gold medal for academic excellence</li></ul>
+  </div>
+</section>
+
+<section>
+  <h2>Experience</h2>
+  <div class="entry">
+    <div class="entry__head">
+      <p class="entry__title">Freelance Web Developer <span>— Pentagon Ethiopia, tour agency</span></p>
+      <p class="entry__meta">2025</p>
+    </div>
+    <ul>
+      <li>Designed and built the client’s marketing site alone; live at <a href="https://pentagonethiopia.netlify.app/">pentagonethiopia.netlify.app</a></li>
+      <li>Destination cards linked to Google Maps, the guide’s story, testimonials and direct contact links, in a responsive Bootstrap 5 layout</li>
+    </ul>
+  </div>
+  <div class="entry">
+    <div class="entry__head">
+      <p class="entry__title">Team Leader &amp; Developer <span>— Menesha, startup–investor platform</span></p>
+      <p class="entry__meta">2026</p>
+    </div>
+    <ul>
+      <li>Led a 5-person university team building a Flutter app with its own Node.js, Express and PostgreSQL back end</li>
+      <li>Role-based accounts that switch between startup and investor views, secured with JWT auth</li>
+      <li>Startup posts with full create, edit and delete flows; investor interest tracking, bookmarks and notes</li>
+      <li>Integration tests covering auth, startup, investor and role-switching flows</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>Projects</h2>
+  <div class="entry">
+    <div class="entry__head">
+      <p class="entry__title">Fur Friends <span>— pet adoption platform · team leader and developer</span></p>
+      <p class="entry__meta">2026</p>
+    </div>
+    <ul>
+      <li>Full-stack platform connecting shelters with adopters, with an adoption request workflow and dashboards for adopters, shelters and admins</li>
+      <li>Node.js, Express and MySQL API with JWT auth, Multer image uploads, Helmet, rate limiting and input validation</li>
+    </ul>
+  </div>
+  <div class="entry">
+    <div class="entry__head">
+      <p class="entry__title">MiniGit <span>— version control system in C++17 · group leader</span></p>
+      <p class="entry__meta">2025</p>
+    </div>
+    <ul>
+      <li>Led a 5-person team: split the work, ran reviews and integration, and implemented <code>init</code> and <code>add</code></li>
+      <li>Supports commit, log, branch, checkout, merge and diff, with content-hashed blobs and a commit DAG on disk</li>
+    </ul>
+  </div>
+  <div class="entry">
+    <div class="entry__head">
+      <p class="entry__title">Verba <span>— Amharic ↔ Tigrigna similarity analysis in Python</span></p>
+      <p class="entry__meta">2025</p>
+    </div>
+    <ul>
+      <li>Regex corpus cleaning and SERA grapheme-to-phoneme conversion of Ge’ez script; reports word- and phoneme-level similarity</li>
+    </ul>
+  </div>
+  <div class="entry">
+    <div class="entry__head">
+      <p class="entry__title">Solar System Simulator <span>— Python and PyOpenGL · graphics capstone</span></p>
+      <p class="entry__meta">2026</p>
+    </div>
+    <ul>
+      <li>Sun, eight planets and moons placed through nested matrix transformations, with delta-time animation, camera controls and a HUD</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>Skills</h2>
+  <dl class="skills">
+    <dt>Languages</dt><dd>Python, C++, JavaScript, Dart, Java, SQL</dd>
+    <dt>Web</dt><dd>HTML, CSS, Node.js, Express, REST APIs, JWT auth, Bootstrap</dd>
+    <dt>Mobile</dt><dd>Flutter, Riverpod, Bloc, Dio, go_router</dd>
+    <dt>Data &amp; AI</dt><dd>NumPy, pandas, Jupyter, text processing, phoneme analysis</dd>
+    <dt>Databases</dt><dd>PostgreSQL, MySQL, SQLite</dd>
+    <dt>Tools</dt><dd>Git, GitHub, PyOpenGL, Pygame, Figma, Canva</dd>
+    <dt>Spoken</dt><dd>Amharic (fluent), English (fluent)</dd>
+  </dl>
+</section>
+</body>
+</html>

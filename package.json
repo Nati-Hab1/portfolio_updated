@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "resume": "google-chrome --headless=new --disable-gpu --no-pdf-header-footer --virtual-time-budget=8000 --print-to-pdf=public/resume.pdf \"file://$PWD/resume/resume.html\""
   },
   "dependencies": {
     "react": "^19.3.1",
