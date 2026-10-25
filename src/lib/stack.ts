@@ -66,6 +66,7 @@ const SPREAD: Omit<Pose, 'opacity' | 'dim'>[] = [
   { x: 1.85, y: 0.14, rot: 14, scale: 0.78 },
   { x: -1.9, y: 0.2, rot: -15, scale: 0.78 },
   { x: 0.4, y: 0.42, rot: 6, scale: 0.72 },
+  { x: -0.95, y: 0.5, rot: -7, scale: 0.7 },
 ]
 
 export function spreadPose(index: number, narrow: boolean): Pose {
