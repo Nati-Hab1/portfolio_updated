@@ -40,7 +40,7 @@
 
 .hero__title {
   display: contents;
-  font-size: clamp(2.6rem, 12vw, 15.5rem);
+  font-size: clamp(2.6rem, min(12vw, 30svh - 90px), 15.5rem);
   text-transform: uppercase;
   letter-spacing: -0.035em;
   line-height: 0.86;
@@ -51,7 +51,7 @@
   overflow: hidden;
   padding: 0.1em 0.04em 0.04em;
   margin: -0.1em -0.04em -0.04em;
-  font-size: clamp(2.6rem, 12vw, 15.5rem);
+  font-size: clamp(2.6rem, min(12vw, 30svh - 90px), 15.5rem);
   will-change: transform;
 }
 
@@ -96,9 +96,13 @@
   grid-column: 9 / 12;
   grid-row: 2 / 4;
   align-self: end;
+  /* never taller than the screen allows, so the intro stays above the fold */
+  width: min(100%, 36svh);
   position: relative;
   z-index: 1;
-  margin-bottom: -5vw;
+  /* shifted down off the top rule; the matching bottom offset keeps the grid rows unchanged */
+  margin-top: var(--space-5);
+  margin-bottom: calc(-5vw - var(--space-5));
   translate: 0 calc(var(--exit) * -70px);
   opacity: 0;
   transform: translateY(40px) rotate(1.5deg);
@@ -119,7 +123,7 @@
   grid-template-columns: subgrid;
   align-items: end;
   row-gap: var(--space-5);
-  padding-top: calc(var(--space-8) + 5vw);
+  padding-top: calc(var(--space-6) + 5vw);
   opacity: calc(1 - var(--exit) * 1.6);
 }
 
