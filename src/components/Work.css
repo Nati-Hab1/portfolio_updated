@@ -1,6 +1,6 @@
 .work {
   padding-top: 0;
-  padding-bottom: var(--section-y);
+  padding-bottom: calc(var(--section-y) + var(--space-10));
 }
 
 .work__inner {

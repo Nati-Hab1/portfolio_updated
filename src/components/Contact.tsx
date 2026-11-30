@@ -43,7 +43,6 @@ export function Contact() {
             <span className="contact__index">(05)</span> Contact
           </p>
           <p className="label contact__status" data-reveal="fade">
-            <span className="contact__dot" aria-hidden="true" />
             {profile.availability}
           </p>
         </div>

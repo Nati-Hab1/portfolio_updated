@@ -42,14 +42,6 @@
   gap: var(--space-3);
 }
 
-.contact__dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--band-accent);
-  box-shadow: 0 0 0 4px rgb(127 127 127 / 0.14);
-}
-
 .contact__title {
   margin-block: var(--space-8) var(--space-9);
   font-size: var(--text-3xl);

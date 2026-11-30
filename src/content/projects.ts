@@ -38,6 +38,34 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: 'ethio-equb',
+    tint: '#1f6a4f',
+    name: 'Ethio Equb',
+    kicker: 'On-chain savings circles',
+    year: '2026',
+    summary: 'Ethiopia’s traditional rotating savings circle, rebuilt on Solana escrow with an AI assistant.',
+    overview:
+      'An Equb (ዕቁብ) is a savings circle: every member pays the same amount each round and one member takes the whole pot, until everyone has collected once. It normally runs on trust in one organizer and paper records. Ethio Equb moves the money into a Solana program vault that nobody — not even the organizer — can withdraw from, and adds an English/Amharic AI assistant that reads members’ verified records.',
+    features: [
+      'Anchor (Rust) program: escrowed contributions, one payout per round to the scheduled member, refunds for stalled rounds',
+      'Server re-verifies every transaction and on-chain account before mirroring it to Postgres',
+      'Signed-nonce wallet verification with Phantom and Solflare',
+      'Gemini assistant in English and Amharic, limited to read-only tools — it can never move money',
+      'Unit, integration, on-chain and Playwright end-to-end tests; deployed on Render against devnet',
+    ],
+    stack: ['Next.js', 'TypeScript', 'Solana', 'Anchor', 'Rust', 'PostgreSQL', 'Drizzle', 'Clerk', 'Vercel AI SDK', 'Gemini', 'Playwright'],
+    context: 'Hackathon project · Solana devnet prototype',
+    repo: gh('ethio-equb'),
+    live: 'https://ethio-equb-aeqb.onrender.com',
+    tags: ['Web3', 'AI', 'Full-stack'],
+    cover: { kind: 'image', src: img('ethio-equb.webp'), alt: 'Equb dashboard with active Equbs, upcoming contributions and an AI summary', frame: 'browser' },
+    gallery: [
+      { kind: 'image', src: img('ethio-equb.webp'), alt: 'Equb dashboard with an AI-written summary', frame: 'browser' },
+      { kind: 'image', src: img('ethio-equb-onchain.webp'), alt: 'Solana Equb round with confirmed contributions linked to Explorer', frame: 'browser' },
+      { kind: 'image', src: img('ethio-equb-ai.webp'), alt: 'AI assistant answering who has paid this round', frame: 'browser' },
+    ],
+  },
+  {
     slug: 'fur-friends',
     tint: '#4a5a86',
     name: 'Fur Friends',
@@ -150,36 +178,15 @@ export const projects: Project[] = [
     tags: ['Web', 'Freelance'],
     cover: { kind: 'image', src: img('pentagon.webp'), alt: 'Pentagon Ethiopia hero: “Your Next Adventure Starts Here”', frame: 'browser' },
   },
-  {
-    slug: 'solar-system',
-    tint: '#3d6a72',
-    name: 'Solar System',
-    kicker: 'Hierarchical simulator',
-    year: '2026',
-    summary: 'A real-time, interactive solar system that demonstrates hierarchical transformations.',
-    overview:
-      'A pseudo-3D solar system simulator in Python and PyOpenGL. Planets and moons are positioned through nested matrix transformations, animated with delta time, and explorable with an interactive camera.',
-    features: [
-      'Sun, eight planets and moons built with glPushMatrix / glPopMatrix hierarchies',
-      'Self-rotation and orbital motion driven by delta time',
-      'Camera rotation and zoom, plus Saturn’s ring',
-      'Speed up, slow down, pause or reverse time; scale individual planets',
-      'On-screen HUD and aspect-ratio-safe resizing',
-    ],
-    stack: ['Python', 'PyOpenGL', 'FreeGLUT'],
-    context: 'Computer Graphics capstone · 5 members',
-    repo: gh('hierarchical-solar-system-simulator'),
-    tags: ['Graphics', 'Python'],
-    cover: { kind: 'illustration', art: 'orbits', alt: 'Illustration of planets on concentric orbits' },
-  },
 ]
 
 /** Smaller pieces — practice projects, coursework and experiments. */
 export const archive: ArchiveItem[] = [
-  { name: 'Nova Hotel', note: 'Fictional hotel site — layout & typography practice', stack: 'HTML · CSS', year: '2025', repo: gh('Nova-Hotel'), live: 'https://nati-hab1.github.io/Nova-Hotel/' },
-  { name: 'Move It', note: 'Landing site for a moving company', stack: 'HTML · CSS · Bootstrap', year: '2025', repo: gh('Move-It'), live: 'https://nati-hab1.github.io/Move-It/' },
+  { name: 'Solar System', note: 'Interactive solar system — Computer Graphics capstone', stack: 'Python · PyOpenGL', year: '2026', repo: gh('hierarchical-solar-system-simulator') },
+  // { name: 'Nova Hotel', note: 'Fictional hotel site — layout & typography practice', stack: 'HTML · CSS', year: '2025', repo: gh('Nova-Hotel'), live: 'https://nati-hab1.github.io/Nova-Hotel/' },
+  // { name: 'Move It', note: 'Landing site for a moving company', stack: 'HTML · CSS · Bootstrap', year: '2025', repo: gh('Move-It'), live: 'https://nati-hab1.github.io/Move-It/' },
   { name: 'Maze', note: 'Maze generator & solver with stack-based DFS', stack: 'Python · Pygame', year: '2026', repo: gh('maze') },
-  { name: 'Carts — Dio & Bloc', note: 'CRUD client for a REST API with loading & error states', stack: 'Flutter · Bloc · Dio', year: '2026', repo: gh('api-using-dio-bloc') },
+  // { name: 'Carts — Dio & Bloc', note: 'CRUD client for a REST API with loading & error states', stack: 'Flutter · Bloc · Dio', year: '2026', repo: gh('api-using-dio-bloc') },
   { name: 'Data Science in Python', note: 'Notebooks on NumPy, pandas and regex', stack: 'Python · Jupyter', year: '2026', repo: gh('introduction-to-data-science-in-python') },
   { name: 'DSA in C++', note: 'Exercises from the Data Structures & Algorithms course', stack: 'C++', year: '2025', repo: gh('Data-Structures-and-Algorithms-') },
 ]

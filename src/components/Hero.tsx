@@ -65,7 +65,6 @@ export function Hero() {
               Selected work <Icon name="arrowDown" className="btn__icon" />
             </a>
             <p className="hero__status label">
-              <span className="hero__dot" aria-hidden="true" />
               {profile.availability}
             </p>
           </div>

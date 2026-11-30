@@ -156,35 +156,6 @@
   color: var(--ink-2);
 }
 
-.hero__dot {
-  position: relative;
-  width: 8px;
-  height: 8px;
-  flex: none;
-  border-radius: 50%;
-  background: var(--accent);
-}
-
-.hero__dot::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: var(--accent);
-  animation: pulse 2.4s var(--ease-out) infinite;
-}
-
-@keyframes pulse {
-  from {
-    transform: scale(1);
-    opacity: 0.6;
-  }
-  to {
-    transform: scale(3.2);
-    opacity: 0;
-  }
-}
-
 .hero__fade {
   opacity: 0;
   transform: translateY(14px);
